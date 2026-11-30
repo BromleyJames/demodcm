@@ -297,20 +297,17 @@ grant role data_loader_{{env_suffix}} to role securityadmin;
 grant usage on warehouse compute_wh_{{env_suffix}}
     to role data_loader_{{env_suffix}};
 
-grant usage on integration {{storage_integration}}
-    to role data_loader_{{env_suffix}};
-
 grant usage on database raw_{{env_suffix}}
     to role data_loader_{{env_suffix}};
 
--- Loop through raw source systems and provide access to external stages
-{% for source in source_systems %}
-    {% set source_name = source.name | upper %}
+-- -- Loop through raw source systems and provide access to external stages
+-- {% for source in source_systems %}
+--     {% set source_name = source.name | upper %}
 
-    grant usage
-        on stage raw_{{env_suffix}}.{{source_name}}.external_{{source_name}}
-        to role data_loader_{{env_suffix}};
-{% endfor %}
+--     grant usage
+--         on stage raw_{{env_suffix}}.{{source_name}}.external_{{source_name}}
+--         to role data_loader_{{env_suffix}};
+-- {% endfor %}
 
 -- Required for incremental loading / merge operations
 grant create schema

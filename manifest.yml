@@ -8,7 +8,7 @@ default_target: DCM_DEV
 
 targets:
   DCM_DEV:
-    account_identifier: ILYFNJ-DEV
+    account_identifier: SILYFNJ-DEV
     project_name: MANAGEMENT_DB.DCM.DCM_DEV
     project_owner: DCM_DEPLOYER
     templating_config: DEV
@@ -41,8 +41,7 @@ templating:
         - name: entra
         - name: hseq
       sandbox_users:
-        - username: jamesbromley
-        - username: tasmitaros
+        - username: jamesb3509
 
     PROD:
       env_suffix: "PROD"

@@ -34,9 +34,9 @@ grant usage on database raw_{{env_suffix}} to role {{project_owner_role}};
 
     grant usage on schema raw_{{env_suffix}}.{{source_name}} to role {{project_owner_role}};
 
-    define stage raw_{{env_suffix}}.{{source_name}}.external_{{source_name}}
-        url = '{{stage_base_url}}/{{source.name}}/'
-        storage_integration = {{storage_integration}};
+    -- define stage raw_{{env_suffix}}.{{source_name}}.external_{{source_name}}
+    --     url = '{{stage_base_url}}/{{source.name}}/'
+    --     storage_integration = {{storage_integration}};
 {% endfor %}
 
 
@@ -136,7 +136,7 @@ grant usage on schema marts_{{env_suffix}}.safety to role {{project_owner_role}}
 -- =====================================================================
 -- Sandbox
 -- =====================================================================
-{% if {{env_suffix}} == 'DEV' %}
+{% if env_suffix == 'DEV' %}
     define database sandbox_{{env_suffix}};
 
     grant usage on database sandbox_{{env_suffix}} to role {{project_owner_role}};
