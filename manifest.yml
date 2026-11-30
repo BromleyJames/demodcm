@@ -1,0 +1,61 @@
+manifest_version: 2
+
+type: DCM_PROJECT
+
+#---------------------------------------------
+
+default_target: DCM_DEV
+
+targets:
+  DCM_DEV:
+    account_identifier: ILYFNJ-DEV
+    project_name: MANAGEMENT_DB.DCM.DCM_DEV
+    project_owner: DCM_DEPLOYER
+    templating_config: DEV
+
+  DCM_PROD:
+    account_identifier: SILYFNJ-WR27353
+    project_name: MANAGEMENT_DB.DCM.DCM_PROD
+    project_owner: DCM_DEPLOYER
+    templating_config: PROD
+
+
+templating:
+  defaults:
+    project_owner_role: DCM_DEPLOYER
+    wh_size: "X-SMALL"
+
+  configurations:
+    DEV:
+      env_suffix: "DEV"
+      wh_size: "X-SMALL"
+      storage_integration: "CLOUD_STORAGE_INTEGRATION_DEV"
+      stage_base_url: "s3://acme-datalake-dev"
+      time_travel_days: 1
+      source_systems:
+        - name: erp
+        - name: projectworks
+        - name: safety
+        - name: operations
+        - name: sharepoint
+        - name: entra
+        - name: hseq
+      sandbox_users:
+        - username: jamesbromley
+        - username: tasmitaros
+
+    PROD:
+      env_suffix: "PROD"
+      wh_size: "X-SMALL"
+      storage_integration: "CLOUD_STORAGE_INTEGRATION_PROD"
+      stage_base_url: "s3://acme-datalake-prod"
+      time_travel_days: 5
+      source_systems:
+        - name: erp
+        - name: projectworks
+        - name: safety
+        - name: operations
+        - name: sharepoint
+        - name: entra
+        - name: hseq
+      sandbox_users: []
