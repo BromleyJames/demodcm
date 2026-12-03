@@ -1,22 +1,4 @@
 -- =====================================================================
--- Governance
--- =====================================================================
-
-define database governance_{{env_suffix}};
-
-grant usage on database governance_{{env_suffix}} to role {{project_owner_role}};
-
-define schema governance_{{env_suffix}}.policies
-    with managed access;   -- only the schema owner can grant on objects in it
-
-define schema governance_{{env_suffix}}.tags
-    with managed access;
-
-grant usage on schema governance_{{env_suffix}}.policies to role {{project_owner_role}};
-grant usage on schema governance_{{env_suffix}}.tags to role {{project_owner_role}};
-
-
--- =====================================================================
 -- Raw
 -- =====================================================================
 
@@ -72,18 +54,12 @@ grant usage on database intermediate_{{env_suffix}} to role {{project_owner_role
 define schema intermediate_{{env_suffix}}.common;
 define schema intermediate_{{env_suffix}}.finance;
 define schema intermediate_{{env_suffix}}.operations;
-define schema intermediate_{{env_suffix}}.safety;
-define schema intermediate_{{env_suffix}}.commercial;
-define schema intermediate_{{env_suffix}}.projects;
-define schema intermediate_{{env_suffix}}.security;
+
 
 grant usage on schema intermediate_{{env_suffix}}.common to role {{project_owner_role}};
 grant usage on schema intermediate_{{env_suffix}}.finance to role {{project_owner_role}};
 grant usage on schema intermediate_{{env_suffix}}.operations to role {{project_owner_role}};
-grant usage on schema intermediate_{{env_suffix}}.safety to role {{project_owner_role}};
-grant usage on schema intermediate_{{env_suffix}}.commercial to role {{project_owner_role}};
-grant usage on schema intermediate_{{env_suffix}}.projects to role {{project_owner_role}};
-grant usage on schema intermediate_{{env_suffix}}.security to role {{project_owner_role}};
+
 
 
 -- =====================================================================
@@ -101,36 +77,12 @@ define schema marts_{{env_suffix}}.finance
 define schema marts_{{env_suffix}}.operations
     comment = 'Operations data mart schema';
 
-define schema marts_{{env_suffix}}.hr
-    comment = 'HR data mart schema';
-
 define schema marts_{{env_suffix}}.common
     comment = 'Common data mart schema';
 
-define schema marts_{{env_suffix}}.commercial
-    comment = 'Commercial data mart schema';
-
-define schema marts_{{env_suffix}}.security
-    comment = 'Secured schema for sensitive data';
-
-define schema marts_{{env_suffix}}.projects
-    comment = 'Project management and reporting schema';
-
-define schema marts_{{env_suffix}}.reports
-    comment = 'Schema for dimensions or facts that are highly specific to one report';
-
-define schema marts_{{env_suffix}}.safety
-    comment = 'Safety and compliance reporting schema';
-
 grant usage on schema marts_{{env_suffix}}.finance to role {{project_owner_role}};
 grant usage on schema marts_{{env_suffix}}.operations to role {{project_owner_role}};
-grant usage on schema marts_{{env_suffix}}.hr to role {{project_owner_role}};
 grant usage on schema marts_{{env_suffix}}.common to role {{project_owner_role}};
-grant usage on schema marts_{{env_suffix}}.commercial to role {{project_owner_role}};
-grant usage on schema marts_{{env_suffix}}.security to role {{project_owner_role}};
-grant usage on schema marts_{{env_suffix}}.projects to role {{project_owner_role}};
-grant usage on schema marts_{{env_suffix}}.reports to role {{project_owner_role}};
-grant usage on schema marts_{{env_suffix}}.safety to role {{project_owner_role}};
 
 
 -- =====================================================================
@@ -174,3 +126,9 @@ grant usage on schema marts_{{env_suffix}}.safety to role {{project_owner_role}}
         grant select on future views in database raw_{{env_suffix}} to role sandbox_role_{{username}}_{{env_suffix}};
     {% endfor %}
 {% endif %}
+
+
+-- STUG
+-- {% if env_suffix == 'PROD' %}
+-- define database stug;
+-- {% endif %}

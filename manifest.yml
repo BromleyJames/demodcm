@@ -57,4 +57,4 @@ templating:
         - name: sharepoint
         - name: entra
         - name: hseq
-      sandbox_users: []
+      sandbox_users: [] # Doesn't exist in prod
